@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b0d">
+<title>Việt Anh — Developer Portfolio</title>
+<style>
+:root{--bg:#080b0d;--panel:#0d1315;--line:#1d3030;--green:#69ff9a;--muted:#91a29c;--white:#e9f4ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;min-height:100vh;overflow-x:hidden}
+#matrix{position:fixed;inset:0;width:100%;height:100%;opacity:.13;pointer-events:none;z-index:-1}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92vw);margin:auto}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-size:15px;letter-spacing:.08em;color:var(--green);font-weight:800}
+.brand span{color:var(--muted)}
+.navlinks{display:flex;gap:22px;color:var(--muted);font-size:12px}
+.navlinks a:hover{color:var(--green)}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;padding:70px 0 36px;align-items:stretch}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--green);margin:0 0 22px}
+h1{font-size:clamp(48px,9vw,104px);line-height:.92;letter-spacing:-.08em;margin:0 0 20px}
+h1 .cursor{color:var(--green);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.subtitle{font-family:Arial,sans-serif;font-size:clamp(20px,3vw,30px);letter-spacing:-.05em;margin:0 0 14px}
+.desc{color:var(--muted);font:14px/1.8 Arial,sans-serif;max-width:560px}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.tag{border:1px solid var(--line);padding:8px 11px;border-radius:4px;color:#a9bcb3;font-size:10px}
+.panel{background:linear-gradient(145deg,rgba(15,25,25,.96),rgba(8,13,15,.96));border:1px solid var(--line);border-radius:12px;position:relative;overflow:hidden}
+.profile{padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:310px;text-align:center}
+.profile:before{content:"";position:absolute;width:220px;height:220px;border:1px dashed #24443a;border-radius:50%;animation:spin 28s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar-wrap{width:124px;height:124px;border-radius:50%;border:2px solid var(--green);background:#102019;position:relative;z-index:1;display:grid;place-items:center;overflow:hidden;flex:none}
+.avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.initials{position:static;font-size:38px;color:var(--green);font-weight:900;line-height:1}
+.profile-name{font-size:18px;margin:18px 0 6px;position:relative}
+.status{font-size:10px;color:var(--green);letter-spacing:.12em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:60px}
+.card{padding:22px;min-height:190px}
+.card-head{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.12em;margin-bottom:24px}
+.card h2{font-size:19px;margin:0 0 10px}
+.muted{color:var(--muted);font:13px/1.7 Arial,sans-serif}
+.discord-row{display:flex;align-items:center;gap:14px}
+.discord-icon{width:48px;height:48px;border-radius:13px;background:#5865f2;display:grid;place-items:center;font-size:22px;font-weight:bold}
+.handle{font-size:15px}
+.small{font-size:11px;color:var(--muted);margin-top:5px}
+.action{border:1px solid var(--line);background:#101b19;color:var(--green);font:inherit;font-size:11px;padding:10px 13px;border-radius:5px;cursor:pointer}
+.action:hover{background:#142820;border-color:var(--green)}
+.music-controls{display:flex;align-items:center;gap:10px;margin-top:15px}
+.music-controls button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#13221b;color:var(--green);font-size:15px;cursor:pointer}
+input[type=range]{accent-color:var(--green);width:100%}
+.trackline{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:10px}
+.upload{display:inline-block;margin-top:13px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.footer{border-top:1px solid var(--line);padding:22px 0 35px;color:#64766e;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:48px}.profile{min-height:270px}.grid{grid-template-columns:1fr}.navlinks{gap:12px;font-size:10px}.navlinks a:nth-child(2){display:none}nav{height:62px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav>
+  <a class="brand" href="#">VA<span>_</span>DEV</a>
+  <div class="navlinks"><a href="#about">ABOUT</a><a href="#connect">CONNECT</a><a href="#music">MUSIC</a></div>
+</nav>
+<main>
+<section class="hero" id="about">
+  <div class="reveal">
+    <p class="kicker">01 / PERSONAL PROFILE</p>
+    <h1>VIỆT ANH<span class="cursor">_</span></h1>
+    <p class="subtitle">Building ideas. Exploring the digital world.</p>
+    <p class="desc">Xin chào, mình là Việt Anh. Đây là góc nhỏ trên Internet để giới thiệu bản thân, chia sẻ những thứ mình đang làm và những điều mình yêu thích.</p>
+    <div class="tags"><span class="tag">[ DEVELOPER IN PROGRESS ]</span><span class="tag">[ CREATIVE MIND ]</span><span class="tag">[ VIETNAM ]</span></div>
+  </div>
+  <aside class="panel profile reveal">
+    <div class="avatar-wrap">
+      <span class="initials" id="initials">VA</span>
+      <img class="avatar" id="avatar" alt="Ảnh đại diện Việt Anh" hidden>
+    </div>
+    <div class="profile-name">Việt Anh</div>
+    <div class="status">● SYSTEM ONLINE</div>
+    <button class="action upload" id="chooseAvatar" type="button">＋ ĐỔI ẢNH ĐẠI DIỆN</button>
+    <input id="avatarFile" type="file" accept="image/*" aria-label="Chọn ảnh đại diện">
+  </aside>
+</section>
+<section class="grid" id="connect">
+  <article class="panel card reveal">
+    <div class="card-head"><span>02 / DISCORD</span><span style="color:var(--green)">● ONLINE</span></div>
+    <div class="discord-row">
+      <div class="discord-icon">D</div>
+      <div><div class="handle" id="discordName">your.discord</div><div class="small">Discord contact</div></div>
+    </div>
+    <p class="muted">Kết nối với mình trên Discord.</p>
+    <button class="action" id="copyDiscord">COPY USERNAME</button>
+    <p class="small">Sửa username trong file HTML để dùng tài khoản của bạn.</p>
+  </article>
+  <article class="panel card reveal" id="music">
+    <div class="card-head"><span>03 / AUDIO PLAYER</span><span>LOCAL AUDIO</span></div>
+    <h2 id="trackName">Chưa chọn bài nhạc</h2>
+    <p class="muted">Chọn một tệp âm thanh có sẵn trên iPad để phát nhạc.</p>
+    <label class="action upload" for="audioFile">＋ CHỌN FILE NHẠC</label>
+    <input id="audioFile" type="file" accept="audio/*">
+    <div class="trackline"><span id="current">0:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+    <div class="music-controls"><button id="play" aria-label="Phát hoặc tạm dừng">▶</button><span class="small" id="playState">READY</span></div>
+    <audio id="audio"></audio>
+  </article>
+  <article class="panel card reveal">
+    <div class="card-head"><span>04 / ABOUT THIS SPACE</span><span>README.md</span></div>
+    <h2>A little corner of the internet.</h2>
+    <p class="muted">Một website cá nhân mang phong cách terminal, tối giản và có hiệu ứng nền chuyển động. Bạn có thể thay đổi nội dung để biến nó thành không gian của riêng mình.</p>
+  </article>
+  <article class="panel card reveal">
+    <div class="card-head"><span>05 / QUICK LINKS</span><span>LINKS</span></div>
+    <h2>Find me online ↗</h2>
+    <p class="muted">Thêm liên kết mạng xã hội hoặc dự án của bạn tại đây.</p>
+    <a class="action" href="https://github.com/" target="_blank" rel="noopener">OPEN GITHUB ↗</a>
+  </article>
+</section>
+</main>
+<footer class="footer"><span>© <span id="year"></span> VIỆT ANH — PERSONAL WEBSITE</span><span>DESIGNED WITH HTML / CSS / JS</span></footer>
+</div>
+<script>
+// ===== PERSONAL SETTINGS: edit these values =====
+const DISCORD_USERNAME = "your.discord"; // Thay bằng username Discord của bạn
+// ================================================
+
+document.getElementById("discordName").textContent = DISCORD_USERNAME;
+document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("copyDiscord").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(DISCORD_USERNAME); alert("Đã copy: " + DISCORD_USERNAME); }
+  catch { alert("Username Discord: " + DISCORD_USERNAME); }
+});
+
+// Avatar upload: choose an image on iPad and remember it in this browser.
+const avatarInput = document.getElementById("avatarFile");
+const avatarImg = document.getElementById("avatar");
+const initials = document.getElementById("initials");
+document.getElementById("chooseAvatar").addEventListener("click", () => avatarInput.click());
+
+function showAvatar(src) {
+  avatarImg.src = src;
+  avatarImg.hidden = false;
+  initials.hidden = true;
+}
+try {
+  const savedAvatar = localStorage.getItem("vietanh_profile_avatar");
+  if (savedAvatar) showAvatar(savedAvatar);
+} catch (err) { /* Storage may be unavailable in private browsing. */ }
+
+avatarInput.addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    alert("Vui lòng chọn một tệp hình ảnh.");
+    avatarInput.value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const dataUrl = reader.result;
+    showAvatar(dataUrl);
+    try {
+      localStorage.setItem("vietanh_profile_avatar", dataUrl);
+    } catch (err) {
+      alert("Ảnh đã hiển thị, nhưng trình duyệt không đủ dung lượng để lưu ảnh lâu dài.");
+    }
+  };
+  reader.onerror = () => alert("Không đọc được ảnh. Hãy thử chọn ảnh khác nhé.");
+  reader.readAsDataURL(file);
+});
+
+// Audio player
+const audio = document.getElementById("audio"), play = document.getElementById("play");
+const seek = document.getElementById("seek");
+const fmt = s => Number.isFinite(s) ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}` : "0:00";
+document.getElementById("audioFile").addEventListener("change", e => {
+  const f=e.target.files && e.target.files[0]; if(!f)return;
+  audio.src=URL.createObjectURL(f); document.getElementById("trackName").textContent=f.name;
+  audio.load(); audio.play().then(()=>{play.textContent="Ⅱ";document.getElementById("playState").textContent="PLAYING";}).catch(()=>{});
+});
+play.addEventListener("click",()=>{if(!audio.src){alert("Hãy chọn file nhạc trước nhé.");return;} if(audio.paused){audio.play();play.textContent="Ⅱ";document.getElementById("playState").textContent="PLAYING";}else{audio.pause();play.textContent="▶";document.getElementById("playState").textContent="PAUSED";}});
+audio.addEventListener("loadedmetadata",()=>document.getElementById("duration").textContent=fmt(audio.duration));
+audio.addEventListener("timeupdate",()=>{document.getElementById("current").textContent=fmt(audio.currentTime);seek.value=audio.duration?audio.currentTime/audio.duration*100:0;});
+seek.addEventListener("input",()=>{if(audio.duration)audio.currentTime=seek.value/100*audio.duration;});
+audio.addEventListener("ended",()=>{play.textContent="▶";document.getElementById("playState").textContent="ENDED";});
+
+// Reveal cards as they enter the screen
+const observer = new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("show");observer.unobserve(entry.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// Subtle falling-character background
+const canvas=document.getElementById("matrix"),ctx=canvas.getContext("2d");
+let cols=[],font=14,raf;
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;cols=Array(Math.ceil(canvas.width/font)).fill(0);}
+function draw(){ctx.fillStyle="rgba(8,11,13,.12)";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#69ff9a";ctx.font=font+"px monospace";cols.forEach((y,i)=>{const ch="01アイウエオ<>/{}"[Math.floor(Math.random()*15)];ctx.fillText(ch,i*font,y*font);if(y*font>canvas.height&&Math.random()>.975)cols[i]=0;cols[i]++;});raf=requestAnimationFrame(draw);}
+addEventListener("resize",resize);resize();draw();
+</script>
+</body>
+</html>
